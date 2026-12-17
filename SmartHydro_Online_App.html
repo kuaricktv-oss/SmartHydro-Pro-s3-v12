@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SmartHydro Pro v11.2 S3 Commercial Hardware-Safe Cloud PWA (Build: v11.2.2-instant-install-ready) -->
+<!-- SmartHydro Pro v11.3 S3 Commercial Hardware-Safe + Cloud Records PWA (Build: v11.3.0-cloud-records) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -14,7 +14,7 @@
 <link rel="icon" id="shFavicon192" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" id="shFavicon512" type="image/png" sizes="512x512" href="./icons/icon-512.png">
 <link rel="apple-touch-icon" id="shAppleIcon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<title>SmartHydro Pro v11.2 S3 | Online Cloud Controller</title>
+<title>SmartHydro Pro v11.3 S3 | Online Cloud Controller</title>
 <script>
 /* ===== EARLY INSTANT PWA INSTALL CAPTURE (Runs before body parses so prompt is never missed) ===== */
 window.__SH_DEFERRED_INSTALL__ = null;
@@ -211,9 +211,9 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
 .page{display:none}
 .page.active{display:block}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:calc(68px + var(--safe-bottom));padding-bottom:var(--safe-bottom);background:linear-gradient(180deg,rgba(6,28,16,.95) 0%,rgba(2,12,7,.99) 100%);backdrop-filter:blur(18px);border-top:1.5px solid rgba(52,211,153,.48);display:flex;justify-content:space-around;align-items:center;z-index:100}
-@media(min-width:768px){.bottom-nav{left:50%;transform:translateX(-50%);bottom:16px;width:520px;height:66px;padding-bottom:0;border-radius:999px;border:1.5px solid rgba(74,222,128,.55)}}
-.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#94a3b8;font-size:.7rem;font-weight:700;cursor:pointer;height:100%;position:relative}
-.nav-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+@media(min-width:768px){.bottom-nav{left:50%;transform:translateX(-50%);bottom:16px;width:600px;height:66px;padding-bottom:0;border-radius:999px;border:1.5px solid rgba(74,222,128,.55)}}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#94a3b8;font-size:.63rem;font-weight:700;cursor:pointer;height:100%;position:relative;white-space:nowrap;padding:0 2px}
+.nav-tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
 .nav-tab.active{color:#4ade80;font-weight:800}
 .nav-tab.active::before{content:'';position:absolute;top:0;width:44px;height:3px;background:#4ade80;border-radius:99px}
 #adminLoginOverlay,#cloudSetupOverlay{position:fixed;inset:0;background:rgba(2,12,6,.97);backdrop-filter:blur(14px);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px 16px 106px 16px;overflow-y:auto}
@@ -369,6 +369,59 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
 .ig-steps{text-align:left;display:flex;flex-direction:column;gap:8px;margin:12px 0 14px 0}
 .ig-step{padding:9px 11px;border-radius:12px;background:rgba(3,20,13,.84);border:1px solid rgba(52,211,153,.28);font-size:.77rem;color:#e2e8f0;line-height:1.4}
 .ig-step code{background:rgba(15,23,42,.9);padding:1px 5px;border-radius:5px;color:#7dd3fc;font-size:.73rem}
+/* ===== CLOUD RECORDS & LETTUCE ANALYTICS (v11.3 — ZERO FLICKER) ===== */
+.rec-toolbar{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.rec-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px;border-radius:14px;background:rgba(2,15,9,.9);border:1px solid rgba(52,211,153,.34)}
+.rec-seg button{border:none;border-radius:10px;padding:8px 4px;background:transparent;color:#94a3b8;font-size:.73rem;font-weight:800;cursor:pointer;transition:background .16s ease,color .16s ease}
+.rec-seg button.active{background:linear-gradient(135deg,#10b981 0%,#06b6d4 100%);color:#022c22;box-shadow:0 4px 12px rgba(16,185,129,.28)}
+.rec-nav-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rec-step-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(52,211,153,.4);background:rgba(4,24,14,.92);color:#e2e8f0;font-size:.9rem;font-weight:800;cursor:pointer;flex-shrink:0}
+.rec-step-btn:active{transform:scale(.94)}
+.rec-picker-wrap{flex:1;min-width:140px}
+.rec-picker-wrap input,.rec-picker-wrap select{width:100%;height:36px;padding:0 10px;border-radius:10px;background:rgba(3,18,12,.92);border:1px solid rgba(56,189,248,.45);color:#fff;font-size:.78rem;font-weight:800;text-align:center}
+.rec-act-btn{height:36px;padding:0 11px;border-radius:10px;border:1px solid rgba(56,189,248,.45);background:rgba(6,40,56,.82);color:#bae6fd;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.rec-act-btn.green{border-color:rgba(74,222,128,.55);background:rgba(6,64,42,.82);color:#bbf7d0}
+.rec-act-btn:active{transform:scale(.95)}
+.rec-period-lbl{font-size:.74rem;color:#a7f3d0;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 2px}
+.rec-notice{display:none;padding:10px 12px;border-radius:13px;background:rgba(42,26,6,.88);border:1px solid rgba(251,191,36,.58);color:#fde68a;font-size:.74rem;line-height:1.4;margin-bottom:12px;font-weight:600}
+.rec-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(min-width:860px){.rec-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.rec-kpi{border-radius:16px;padding:11px 12px;background:linear-gradient(145deg,rgba(6,34,22,.9),rgba(3,18,12,.92));border:1.4px solid rgba(52,211,153,.42)}
+.rec-kpi.cyan{border-color:rgba(34,211,238,.55);background:linear-gradient(145deg,rgba(8,36,50,.9),rgba(4,22,32,.92))}
+.rec-kpi.amber{border-color:rgba(251,191,36,.52);background:linear-gradient(145deg,rgba(42,26,8,.9),rgba(24,14,4,.92))}
+.rec-kpi.purple{border-color:rgba(192,132,252,.52);background:linear-gradient(145deg,rgba(30,16,48,.9),rgba(18,10,30,.92))}
+.rec-kpi-top{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:.69rem;color:#cbd5e1;font-weight:700;margin-bottom:4px}
+.rec-kpi-val{font-size:1.38rem;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.1}
+.rec-kpi-sub{font-size:.66rem;color:#94a3b8;font-weight:700;margin-top:4px}
+.rec-stats-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+@media(min-width:720px){.rec-stats-strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.rec-stat-chip{padding:7px 8px;border-radius:11px;background:rgba(3,19,12,.86);border:1px solid rgba(52,211,153,.28);text-align:center}
+.rec-stat-chip .v{font-size:.9rem;font-weight:800;color:#fff;display:block;line-height:1.15}
+.rec-stat-chip .k{font-size:.6rem;color:#94a3b8;font-weight:700;display:block;margin-top:2px}
+.rec-metric-toggle{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:rgba(2,14,8,.9);border:1px solid rgba(52,211,153,.3)}
+.rec-metric-toggle button{border:none;border-radius:7px;padding:4px 9px;background:transparent;color:#94a3b8;font-size:.67rem;font-weight:800;cursor:pointer}
+.rec-metric-toggle button.active{background:rgba(16,185,129,.28);color:#86efac;border:1px solid rgba(74,222,128,.55)}
+.rec-canvas-wrap{position:relative;width:100%;height:220px;margin-top:6px;border-radius:12px;background:rgba(2,12,7,.78);border:1px solid rgba(52,211,153,.22);overflow:hidden}
+.rec-canvas-wrap canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.rec-chart-tip{min-height:20px;margin-top:6px;font-size:.7rem;color:#bae6fd;font-weight:700;text-align:center}
+.rec-insight-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.rec-ins{padding:9px 11px;border-radius:12px;background:rgba(3,20,12,.84);border:1px solid rgba(52,211,153,.32);font-size:.74rem;color:#e2e8f0;line-height:1.4}
+.rec-ins.warn{background:rgba(42,26,6,.76);border-color:rgba(251,191,36,.52);color:#fef3c7}
+.rec-ins.err{background:rgba(46,12,12,.76);border-color:rgba(248,113,113,.55);color:#fee2e2}
+.rec-filter-row{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px 0}
+.rec-flt{padding:4px 9px;border-radius:999px;border:1px solid rgba(52,211,153,.32);background:rgba(3,18,12,.85);color:#cbd5e1;font-size:.66rem;font-weight:800;cursor:pointer}
+.rec-flt.active{background:rgba(16,185,129,.3);border-color:#4ade80;color:#dcfce7}
+.rec-evt-list{display:flex;flex-direction:column;gap:7px;max-height:380px;overflow-y:auto;padding-right:2px}
+.rec-evt{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:12px;background:rgba(3,18,12,.85);border:1px solid rgba(52,211,153,.24)}
+.rec-evt.warn{border-color:rgba(251,191,36,.45)}
+.rec-evt.err{border-color:rgba(248,113,113,.52);background:rgba(38,10,10,.78)}
+.rec-evt.ok{border-color:rgba(74,222,128,.45)}
+.rec-evt-tm{font-size:.66rem;font-weight:800;color:#7dd3fc;min-width:58px;flex-shrink:0;padding-top:1px}
+.rec-evt-body{flex:1;min-width:0}
+.rec-evt-msg{font-size:.75rem;font-weight:700;color:#f1f5f9;line-height:1.35;word-break:break-word}
+.rec-evt-meta{font-size:.64rem;color:#94a3b8;font-weight:700;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.rec-tbl-row{cursor:pointer}
+.rec-tbl-row:hover td{background:rgba(16,185,129,.12)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -380,7 +433,7 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
   <div class="login-card" style="max-width:365px;">
     <div class="hero-logo-wrap"><img class="sh-brand-logo" src="data:image/webp;base64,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" alt="SmartHydro Pro Logo"></div>
     <h2 style="font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:3px;">SmartHydro Pro</h2>
-    <p style="font-size:0.72rem;color:#6ee7b7;margin-bottom:10px;font-weight:700;letter-spacing:0.6px;">ESP32-S3 COMMERCIAL v11.2</p>
+    <p style="font-size:0.72rem;color:#6ee7b7;margin-bottom:10px;font-weight:700;letter-spacing:0.6px;">ESP32-S3 COMMERCIAL v11.3</p>
     <div style="margin-bottom:16px;">
       <span id="loginUnitBadge" class="dev-chip tnum" style="margin-left:0;font-size:.7rem;padding:3px 10px;" onclick="openCloudSetup(true)">☁️ HS_---</span>
     </div>
@@ -542,7 +595,7 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
 
       <div class="glass-panel">
         <div>
-          <div class="panel-head"><div class="panel-title"><span style="color:#38bdf8;">📊</span><span>Live Telemetry Trend</span></div><button type="button" class="view-btn tnum" id="uptimeText" onclick="switchTab('timers')">Calibrate & Timers →</button></div>
+          <div class="panel-head"><div class="panel-title"><span style="color:#38bdf8;">📊</span><span>Live Telemetry Trend</span></div><div style="display:flex;gap:6px;align-items:center;"><button type="button" class="view-btn" onclick="switchTab('records')">☁️ Records →</button><button type="button" class="view-btn tnum" id="uptimeText" onclick="switchTab('timers')">AI &amp; Cal</button></div></div>
           <div class="legend-row">
             <div class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span>pH</div>
             <div class="leg-item"><span class="leg-dot" style="background:#4ade80;"></span>EC</div>
@@ -555,6 +608,130 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
       </div>
     </div>
   </main>
+
+  <section id="page-records" class="page">
+    <div class="glass-panel" style="margin-bottom:12px;">
+      <div class="panel-head">
+        <div class="panel-title">☁️ Cloud Records &amp; Lettuce History</div>
+        <span class="t-badge tnum" id="recSyncBadge">FIREBASE</span>
+      </div>
+      <div class="rec-toolbar">
+        <div class="rec-seg" role="tablist" aria-label="Record period">
+          <button type="button" id="recMode-day" class="active" onclick="setRecMode('day')">Day</button>
+          <button type="button" id="recMode-week" onclick="setRecMode('week')">Week</button>
+          <button type="button" id="recMode-month" onclick="setRecMode('month')">Month</button>
+          <button type="button" id="recMode-all" onclick="setRecMode('all')">All Months</button>
+        </div>
+        <div class="rec-nav-row" id="recNavRow">
+          <button type="button" class="rec-step-btn" id="recPrevBtn" onclick="stepRecPeriod(-1)" title="Previous">◀</button>
+          <div class="rec-picker-wrap">
+            <input type="date" id="recDateInput" onchange="onRecDatePick()" style="display:block;">
+            <select id="recMonthSelect" onchange="onRecMonthPick()" style="display:none;"></select>
+            <div id="recAllLabel" style="display:none;height:36px;line-height:36px;text-align:center;font-size:.78rem;font-weight:800;color:#bae6fd;background:rgba(3,18,12,.92);border:1px solid rgba(56,189,248,.45);border-radius:10px;">All Saved Months</div>
+          </div>
+          <button type="button" class="rec-step-btn" id="recNextBtn" onclick="stepRecPeriod(1)" title="Next">▶</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" class="rec-act-btn" onclick="loadRecordsView(true)" title="Reload from Firebase">🔄 Sync from Cloud</button>
+          <button type="button" class="rec-act-btn green" onclick="exportRecordsCsv()" title="Download CSV for Excel">📥 Export CSV (Excel)</button>
+        </div>
+        <div class="rec-period-lbl">
+          <span id="recPeriodTitle" class="tnum">Loading records...</span>
+          <span id="recSampleMeta" class="tnum" style="color:#7dd3fc;">--</span>
+        </div>
+      </div>
+      <div id="recNoticeBox" class="rec-notice"></div>
+
+      <div class="rec-kpi-grid">
+        <div class="rec-kpi cyan">
+          <div class="rec-kpi-top"><span>💧 Avg pH</span><span class="t-badge" id="rkPhBadge">--</span></div>
+          <div class="rec-kpi-val tnum" id="rkPhVal">--</div>
+          <div class="rec-kpi-sub tnum" id="rkPhSub">Min -- • Max --</div>
+        </div>
+        <div class="rec-kpi">
+          <div class="rec-kpi-top"><span>🌿 Avg EC</span><span class="t-badge" id="rkEcBadge">--</span></div>
+          <div class="rec-kpi-val tnum" id="rkEcVal">--</div>
+          <div class="rec-kpi-sub tnum" id="rkEcSub">-- PPM • Min --</div>
+        </div>
+        <div class="rec-kpi amber">
+          <div class="rec-kpi-top"><span>🌡️ Avg Temp</span><span class="t-badge" id="rkTempBadge">--</span></div>
+          <div class="rec-kpi-val tnum" id="rkTempVal">--</div>
+          <div class="rec-kpi-sub tnum" id="rkTempSub">Min -- • Max --</div>
+        </div>
+        <div class="rec-kpi purple">
+          <div class="rec-kpi-top"><span>💨 Avg Hum</span><span class="t-badge" id="rkHumBadge">--</span></div>
+          <div class="rec-kpi-val tnum" id="rkHumVal">--</div>
+          <div class="rec-kpi-sub tnum" id="rkHumSub">Min -- • Max --</div>
+        </div>
+      </div>
+
+      <div class="rec-stats-strip tnum">
+        <div class="rec-stat-chip"><span class="v" id="rsOkPct" style="color:#4ade80;">--%</span><span class="k">🎯 In-Target</span></div>
+        <div class="rec-stat-chip"><span class="v" id="rsTests" style="color:#38bdf8;">0</span><span class="k">🧪 Auto Tests</span></div>
+        <div class="rec-stat-chip"><span class="v" id="rsDEc" style="color:#86efac;">0</span><span class="k">⚡ Nut A/B</span></div>
+        <div class="rec-stat-chip"><span class="v" id="rsDPhU" style="color:#fde68a;">0</span><span class="k">⬆️ pH UP</span></div>
+        <div class="rec-stat-chip"><span class="v" id="rsDPhD" style="color:#fca5a5;">0</span><span class="k">⬇️ pH DOWN</span></div>
+        <div class="rec-stat-chip"><span class="v" id="rsLowW" style="color:#f87171;">0</span><span class="k">🛡️ Low Water</span></div>
+      </div>
+    </div>
+
+    <div class="glass-panel" style="margin-bottom:12px;">
+      <div class="panel-head" style="flex-wrap:wrap;gap:6px;">
+        <div class="panel-title">📈 Average Trend &amp; Target Band</div>
+        <div class="rec-metric-toggle">
+          <button type="button" id="recMet-water" class="active" onclick="setRecMetric('water')">pH &amp; EC</button>
+          <button type="button" id="recMet-climate" onclick="setRecMetric('climate')">Temp &amp; RH</button>
+        </div>
+      </div>
+      <div class="legend-row" id="recLegendRow">
+        <div class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span>pH (Left Axis)</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#4ade80;"></span>EC mS/cm (Right Axis)</div>
+        <div class="leg-item"><span class="leg-dot" style="background:rgba(56,189,248,.35);border:1px dashed #38bdf8;"></span>Target Zone</div>
+      </div>
+      <div class="rec-canvas-wrap"><canvas id="recCanvas"></canvas></div>
+      <div class="rec-chart-tip tnum" id="recChartTip">I-tap o i-drag sa graph para makita ang eksaktong reading.</div>
+    </div>
+
+    <div class="page-grid-2">
+      <div class="glass-panel" style="margin-bottom:12px;">
+        <div class="panel-head"><div class="panel-title">🥬 Lettuce Propagation Insight</div><span class="t-badge" id="recScoreBadge">--</span></div>
+        <p class="panel-desc" style="margin-bottom:6px;">Awtomatikong gabay kung saan mag-a-adjust base sa average pH, EC, Temp, Humidity, at dalas ng dosing sa napiling period:</p>
+        <div class="rec-insight-list" id="recInsightList"></div>
+      </div>
+
+      <div class="glass-panel" id="recBreakdownPanel" style="margin-bottom:12px;display:none;">
+        <div class="panel-head"><div class="panel-title" id="recBreakTitle">📅 Daily Breakdown</div><span class="t-badge">TAP ROW TO OPEN</span></div>
+        <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>Date</th><th>Avg pH</th><th>Avg EC</th><th>Temp</th><th>Doses</th><th>OK%</th></tr></thead>
+            <tbody id="recBreakTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass-panel" id="recEventsPanel" style="margin-bottom:12px;">
+        <div class="panel-head"><div class="panel-title">📝 Mga Ganap (Activity Log)</div><span class="t-badge tnum" id="recEvtCount">0</span></div>
+        <div class="rec-filter-row">
+          <button type="button" class="rec-flt active" onclick="setRecEvtFilter('ALL',this)">All</button>
+          <button type="button" class="rec-flt" onclick="setRecEvtFilter('TEST',this)">Tests</button>
+          <button type="button" class="rec-flt" onclick="setRecEvtFilter('DOSE',this)">Dosing</button>
+          <button type="button" class="rec-flt" onclick="setRecEvtFilter('CLIM',this)">Climate</button>
+          <button type="button" class="rec-flt" onclick="setRecEvtFilter('SAFE',this)">Safety</button>
+          <button type="button" class="rec-flt" onclick="setRecEvtFilter('MAN',this)">Manual</button>
+        </div>
+        <div class="rec-evt-list" id="recEvtList"></div>
+        <details style="margin-top:10px;padding:8px 10px;border-radius:11px;background:rgba(2,14,8,.82);border:1px solid rgba(52,211,153,.24);">
+          <summary style="cursor:pointer;font-size:.72rem;font-weight:800;color:#7dd3fc;">🔎 View Timestamped Sensor Readings (<span id="recRawCount">0</span>)</summary>
+          <div class="table-wrap" style="max-height:240px;overflow-y:auto;margin-top:8px;">
+            <table>
+              <thead><tr><th>Time</th><th>Type</th><th>pH</th><th>EC (PPM)</th><th>Temp</th><th>RH</th></tr></thead>
+              <tbody id="recRawTbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <section id="page-timers" class="page">
     <div class="page-grid-2">
@@ -644,6 +821,7 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
           <div class="row"><div class="fg"><label>pH Min</label><input type="number" step="0.1" id="inPhMin"></div><div class="fg"><label>pH Max</label><input type="number" step="0.1" id="inPhMax"></div></div>
           <div class="row"><div class="fg"><label>Fan ON Temp (°C)</label><input type="number" step="0.5" id="inFanOn" value="29.0"></div><div class="fg"><label>Fan OFF Temp (°C)</label><input type="number" step="0.5" id="inFanOff" value="27.0"></div></div>
           <div class="row"><div class="fg"><label>Mist ON — Dry (% RH)</label><input type="number" step="1" id="inMistOn" value="35"></div><div class="fg"><label>Mist OFF — Perfect (% RH)</label><input type="number" step="1" id="inMistOff" value="55"></div></div>
+          <div class="fg" style="margin-bottom:10px;"><label>☁️ Cloud History Log Interval (Firebase)</label><select id="inLogMin" style="width:100%;padding:10px;border-radius:10px;background:rgba(3,18,12,.92);border:1px solid rgba(52,211,153,.42);color:#fff;font-weight:700;"><option value="5">Every 5 min (High Detail)</option><option value="15" selected>Every 15 min (Recommended • ~2.5MB/yr)</option><option value="30">Every 30 min</option><option value="60">Every 60 min (Hourly)</option><option value="0">Auto Tests &amp; Events Only</option></select></div>
           <div class="fg" style="margin-bottom:10px;"><label>Telegram Chat ID</label><input type="text" id="inTgChat"></div>
           <div class="fg" style="margin-bottom:10px;"><label>Telegram Bot Token (Blank = keep current)</label><input type="text" id="inTgToken" placeholder="Blank = keep current"></div>
           <button type="button" class="btn-neon" onclick="saveConfig()">💾 Save All Timers & Thresholds to ESP32</button>
@@ -670,6 +848,7 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
         <div class="bi-row"><span class="bi-lbl">🥬 Harvest Start (Day 30):</span><span class="bi-val tnum" style="color:#4ade80;" id="biHarv30">--</span></div>
         <div class="bi-row"><span class="bi-lbl">🏆 Full Harvest (Day 35):</span><span class="bi-val tnum" style="color:#fde68a;" id="biHarv35">--</span></div>
         <div class="bi-row"><span class="bi-lbl">⏳ Current Stage:</span><span class="bi-val" id="biStatus">--</span></div>
+        <button type="button" class="btn-neon btn-cyan" style="margin-top:10px;font-size:.76rem;" onclick="openInspectedBatchHistory()">📊 View Sowing Month in Cloud Records</button>
       </div>
 
       <div class="table-wrap">
@@ -709,6 +888,7 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
         <div class="glass-panel" style="margin-bottom:14px;">
           <div class="panel-head"><div class="panel-title">☁️ Cloud Connection & Multi-Unit</div><span class="t-badge tnum" id="cloudModeBadge">CLOUD</span></div>
           <p class="panel-desc">Active Firebase Path: <code id="lblFbPath" style="color:#7dd3fc;">/SmartHydro/devices/HS_---</code></p>
+          <div id="cloudHistSyncStrip" class="tnum" style="padding:7px 10px;border-radius:10px;background:rgba(3,18,12,.84);border:1px solid rgba(56,189,248,.32);font-size:.7rem;color:#bae6fd;margin-bottom:8px;font-weight:700;">☁️ Cloud History: Ready • Path <code>/history/daily/YYYY-MM</code></div>
           <div id="settingsUnitList" class="unit-chip-list"></div>
           <div class="row" style="margin-bottom:0;">
             <button type="button" class="btn-neon btn-dark" style="margin:0;" onclick="discoverUnits('settings')">🔍 Discover Units</button>
@@ -762,7 +942,8 @@ th{color:#6ee7b7;font-size:.64rem;text-transform:uppercase;background:rgba(6,32,
 
 <nav class="bottom-nav">
   <div class="nav-tab active" id="nav-dash" onclick="switchTab('dash')"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Dashboard</span></div>
-  <div class="nav-tab" id="nav-timers" onclick="switchTab('timers')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Trends & AI</span></div>
+  <div class="nav-tab" id="nav-records" onclick="switchTab('records')"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg><span>Records</span></div>
+  <div class="nav-tab" id="nav-timers" onclick="switchTab('timers')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>AI &amp; Cal</span></div>
   <div class="nav-tab" id="nav-crop" onclick="switchTab('crop')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Calendar</span></div>
   <div class="nav-tab" id="nav-net" onclick="switchTab('net')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></div>
 </nav>
@@ -1662,6 +1843,7 @@ function selectUnit(devId, fromLogin) {
     lastUptime = null;
     firstLoad = true;
     histPH = []; histEC = []; histTemp = []; histHum = [];
+    clearRecordsCache();
     renderUnitChips();
     setSilentStatus(`🔄 Switched unit to ${clean}`, 'ok');
     fetchStatus(true);
@@ -1752,7 +1934,9 @@ async function saveOneTimeCloudSetup() {
       firstLoad = true;
       lastUptime = null;
       histPH = []; histEC = []; histTemp = []; histHum = [];
+      if (typeof clearRecordsCache === 'function') clearRecordsCache();
       if (st && typeof st === 'object') renderStatusData(st, true);
+      if (activeTab === 'records' && typeof loadRecordsView === 'function') loadRecordsView(true);
       setSilentStatus(`✅ Cloud setup updated & saved for ${devId}`, 'ok');
       scheduleNextPoll();
     } else {
@@ -1782,7 +1966,7 @@ function createInitialDemoState() {
     resOnMin: 30, resOffMin: 10, resStart: '09:30', resEnd: '15:30',
     resForceOff: false, resStatus: 'AUTO CYCLE ON',
     enFloatSw: false, lowWater: false, floatRawLow: false,
-    valveIntMin: 60, valveDelSec: 10, valveTstSec: 30, maxCycles: 5, valveMaxMin: 10, valveRemSec: 0, nextTestMin: 42, valveCycle: 0,
+    valveIntMin: 60, valveDelSec: 10, valveTstSec: 30, maxCycles: 5, valveMaxMin: 10, valveRemSec: 0, nextTestMin: 42, valveCycle: 0, logMin: 15, histSyncTs: nowSec - 120, histPend: 0, tdN: 32, tdPh: 6.04, tdEc: 1.38, tdTests: 8, tdDEc: 2, tdDPh: 1, tdLowW: 0,
     autoMode: true, enAutoPH: true, enAutoEC: true, enVoice: true,
     locked: false, remSec: 0,
     stateText: 'DEMO CLOUD LIVE', alert: 'Optimal conditions for healthy growth.',
@@ -1808,6 +1992,7 @@ function startDemoMode() {
   firstLoad = true;
   lastUptime = null;
   histPH = []; histEC = []; histTemp = []; histHum = [];
+  if (typeof clearRecordsCache === 'function') clearRecordsCache();
   document.getElementById('cloudSetupOverlay').style.display = 'none';
   document.getElementById('adminLoginOverlay').style.display = 'none';
   renderStatusData(demoState, true);
@@ -1844,7 +2029,7 @@ function applyDemoCmd(payload, label) {
     }
   }
   if (payload.saveSettings) {
-    ['ecMin','ecMax','phMin','phMax','sensSec','dose','phUpDose','phDnDose','mix','wait','mistSec','mistCool','fanSec','tgIntMin','tFanOn','tFanOff','hMistOn','hMistOff','valveIntMin','valveDelSec','valveTstSec','maxCycles','valveMaxMin','resOnMin','resOffMin','resStart','resEnd','tgChat'].forEach((k) => {
+    ['ecMin','ecMax','phMin','phMax','sensSec','dose','phUpDose','phDnDose','mix','wait','mistSec','mistCool','fanSec','tgIntMin','tFanOn','tFanOff','hMistOn','hMistOff','valveIntMin','valveDelSec','valveTstSec','maxCycles','valveMaxMin','logMin','resOnMin','resOffMin','resStart','resEnd','tgChat'].forEach((k) => {
       if (payload[k] !== undefined && payload[k] !== '') demoState[k] = payload[k];
     });
   }
@@ -1891,6 +2076,10 @@ function switchTab(id) {
   if (nv) nv.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (id === 'dash') setTimeout(drawChart, 50);
+  if (id === 'records') {
+    clearTimeout(window.__SH_REC_TIMER__);
+    window.__SH_REC_TIMER__ = setTimeout(() => loadRecordsView(false), 20);
+  }
   if (id === 'net') updatePwaInstallUI();
 }
 
@@ -2033,6 +2222,7 @@ function inspectBatch(idx) {
   document.getElementById('biHarv35').innerText = fmtFullDate(s + 3024000, false);
   document.getElementById('biStatus').innerText = st;
   document.getElementById('biProgBar').style.width = pct + '%';
+  window.__SH_INSPECTED_BATCH__ = b;
   document.getElementById('batchInspector').style.display = 'block';
 }
 
@@ -2080,6 +2270,7 @@ function renderStatusData(d, isLiveSync) {
   const ecMin = Number(d.ecMin !== undefined ? d.ecMin : 1.2), ecMax = Number(d.ecMax !== undefined ? d.ecMax : 1.5);
   const calPhOff = Number(d.calPhOff) || 0;
   const ppm = Math.round(ec * PPM_MULT), dev = d.deviceId || cloudCfg.devId || 'HS_---';
+  window.__SH_LAST_STATUS__ = d;
   const tFanOn = Number(d.tFanOn !== undefined ? d.tFanOn : (d.tMist !== undefined ? d.tMist : 29));
   const tFanOff = Number(d.tFanOff !== undefined ? d.tFanOff : 27);
   const hMistOn = Number(d.hMistOn !== undefined ? d.hMistOn : 35);
@@ -2098,6 +2289,12 @@ function renderStatusData(d, isLiveSync) {
 
   document.getElementById('hdrDevId').innerText = dev + ' ▾';
   document.getElementById('lblFbPath').innerText = '/SmartHydro/devices/' + dev;
+  const hsStrip = document.getElementById('cloudHistSyncStrip');
+  if (hsStrip) {
+    const lm = d.logMin !== undefined ? Number(d.logMin) : 15;
+    const syncStr = d.histSyncTs > 1700000000 ? fmtFullDate(d.histSyncTs, true) : (demoMode ? 'Demo 3-Month Data' : 'Waiting first log');
+    hsStrip.innerHTML = `☁️ Log: <b>${lm > 0 ? lm + ' min' : 'Tests Only'}</b> • Last Sync: ${escHtml(syncStr)}${d.histPend ? ' • Pending: ' + d.histPend : ''}${d.simMode ? ' • <span style="color:#fde68a;">SIM Paused</span>' : ''}`;
+  }
   setValAnim('valPH', ph.toFixed(2));
   setValAnim('valEC', ec.toFixed(2));
   setValAnim('valPPM', ppm);
@@ -2311,6 +2508,8 @@ function renderStatusData(d, isLiveSync) {
     document.getElementById('inMaxCycles').value = d.maxCycles !== undefined ? d.maxCycles : 5;
     const vmEl = document.getElementById('inValveMaxMin');
     if (vmEl) vmEl.value = d.valveMaxMin !== undefined ? d.valveMaxMin : 10;
+    const lmEl = document.getElementById('inLogMin');
+    if (lmEl) lmEl.value = String(d.logMin !== undefined ? d.logMin : 15);
     const flEl0 = document.getElementById('chkFloatSw');
     if (flEl0) flEl0.checked = !!d.enFloatSw;
     document.getElementById('inSensSec').value = d.sensSec ?? 3;
@@ -2505,6 +2704,7 @@ function saveConfig() {
     valveTstSec: parseInt(document.getElementById('inValveTst').value, 10) || 30,
     maxCycles: parseInt(document.getElementById('inMaxCycles').value, 10) || 5,
     valveMaxMin: parseInt((document.getElementById('inValveMaxMin') || {}).value, 10) || 10,
+    logMin: (() => { const v = parseInt((document.getElementById('inLogMin') || {}).value, 10); return isNaN(v) ? 15 : v; })(),
     enFloatSw: !!(document.getElementById('chkFloatSw') && document.getElementById('chkFloatSw').checked),
     resOnMin: parseInt(document.getElementById('inResOnMin').value, 10) || 30,
     resOffMin: parseInt(document.getElementById('inResOffMin').value, 10) || 10,
@@ -2551,6 +2751,7 @@ function saveAdminAp() {
       // Follow the renamed Device ID after ESP32 finishes saving (~5s)
       setTimeout(() => {
         cloudCfg.devId = newDev;
+        clearRecordsCache();
         saveCloudCfg();
         rememberUnit(newDev);
         firstLoad = true;
@@ -2587,6 +2788,1071 @@ function openLocalEsp(path) {
   setSilentStatus(`📡 Opening local ESP32 (${targetUrl})...`, 'ok');
 }
 
+
+/* ===================== CLOUD RECORDS & LETTUCE ANALYTICS (v11.3 — FIREBASE RTDB) ===================== */
+const REC_MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const REC_DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+let recState = {
+  mode: 'day',          // 'day' | 'week' | 'month' | 'all'
+  metric: 'water',      // 'water' (pH & EC) | 'climate' (Temp & RH)
+  evtFilter: 'ALL',
+  dateKey: '',          // 'YYYY-MM-DD' (Manila)
+  monthKey: '',         // 'YYYY-MM' (Manila)
+  monthsList: [],
+  chartPoints: [],
+  hoverIdx: -1,
+  lastExportRows: [],
+  lastExportHeaders: [],
+  lastExportName: 'SmartHydro_Records.csv',
+  curEvents: [],
+  curLogs: [],
+  reqSeq: 0,
+  chartBound: false
+};
+
+let recMonthCache = new Map();
+let recDayLogsCache = new Map();
+let recDayEvtsCache = new Map();
+let recMonthsLoaded = false;
+let demoHistoryData = null;
+
+function clearRecordsCache() {
+  recMonthCache.clear();
+  recDayLogsCache.clear();
+  recDayEvtsCache.clear();
+  recMonthsLoaded = false;
+  demoHistoryData = null;
+}
+
+function getManilaDateParts(ms = Date.now()) {
+  const ph = new Date(ms + 28800000);
+  const y = ph.getUTCFullYear();
+  const m = ph.getUTCMonth() + 1;
+  const d = ph.getUTCDate();
+  return {
+    y, m, d, dow: ph.getUTCDay(), hh: ph.getUTCHours(), mm: ph.getUTCMinutes(),
+    dateKey: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
+    monthKey: `${y}-${String(m).padStart(2, '0')}`
+  };
+}
+
+function parseDateKeyUTC(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return Date.UTC(y, (m || 1) - 1, d || 1);
+}
+
+function addDaysToKey(dateKey, delta) {
+  const dt = new Date(parseDateKeyUTC(dateKey) + delta * 86400000);
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+}
+
+function addMonthsToKey(monthKey, delta) {
+  const [y, m] = monthKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, (m || 1) - 1 + delta, 1));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}`;
+}
+
+function getWeekRangeKeys(dateKey) {
+  const dt = new Date(parseDateKeyUTC(dateKey));
+  const dow = dt.getUTCDay();
+  const diffToMon = (dow === 0) ? -6 : (1 - dow);
+  const monKey = addDaysToKey(dateKey, diffToMon);
+  const keys = [];
+  for (let i = 0; i < 7; i++) keys.push(addDaysToKey(monKey, i));
+  return keys;
+}
+
+function fmtMonthLabel(monthKey) {
+  const [y, m] = monthKey.split('-').map(Number);
+  return `${REC_MONTH_NAMES[(m || 1) - 1]} ${y}`;
+}
+
+function fmtShortDateLabel(dateKey) {
+  const dt = new Date(parseDateKeyUTC(dateKey));
+  return `${REC_MONTH_NAMES[dt.getUTCMonth()]} ${String(dt.getUTCDate()).padStart(2, '0')}`;
+}
+
+function fmtManilaTimeShort(unixSec) {
+  const ph = new Date(Number(unixSec) * 1000 + 28800000);
+  let h = ph.getUTCHours();
+  const min = String(ph.getUTCMinutes()).padStart(2, '0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if (h === 0) h = 12;
+  return `${h}:${min} ${ap}`;
+}
+
+function ensureRecDefaults() {
+  const nowP = getManilaDateParts();
+  if (!recState.dateKey) recState.dateKey = nowP.dateKey;
+  if (!recState.monthKey) recState.monthKey = nowP.monthKey;
+}
+
+function seededRand(seedStr) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return () => {
+    h += 0x6D2B79F5;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function ensureDemoHistory() {
+  if (demoHistoryData) return demoHistoryData;
+  const nowP = getManilaDateParts();
+  const m0 = nowP.monthKey;
+  const m1 = addMonthsToKey(m0, -1);
+  const m2 = addMonthsToKey(m0, -2);
+  const profiles = {
+    [m2]: { basePh: 6.14, baseEc: 1.06, baseT: 29.2, baseH: 52, phDrift: 0.22, ecDrift: 0.14 },
+    [m1]: { basePh: 6.48, baseEc: 1.34, baseT: 28.0, baseH: 58, phDrift: 0.28, ecDrift: 0.16 },
+    [m0]: { basePh: 6.02, baseEc: 1.39, baseT: 26.8, baseH: 62, phDrift: 0.16, ecDrift: 0.10 }
+  };
+  const dailyByMonth = {};
+  const logsByDay = {};
+  const evtsByDay = {};
+
+  [m2, m1, m0].forEach((mk) => {
+    const prof = profiles[mk];
+    const [yr, mo] = mk.split('-').map(Number);
+    const daysInMo = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+    const maxDay = (mk === m0) ? nowP.d : daysInMo;
+    dailyByMonth[mk] = {};
+
+    for (let dy = 1; dy <= maxDay; dy++) {
+      const dk = `${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`;
+      const rnd = seededRand('SH_DEMO_' + dk);
+      const maxHr = (dk === nowP.dateKey) ? Math.max(4, nowP.hh) : 23;
+      const logs = [];
+      let phSum = 0, phMin = 99, phMax = 0, ecSum = 0, ecMin = 99, ecMax = 0;
+      let tSum = 0, tMin = 99, tMax = -99, hSum = 0, hMin = 99, hMax = 0, aqiSum = 0, okN = 0;
+
+      for (let hr = 0; hr <= maxHr; hr++) {
+        for (const mn of [0, 30]) {
+          if (dk === nowP.dateKey && hr === nowP.hh && mn > nowP.mm) continue;
+          const phase = ((hr + mn / 60) - 14) / 24 * Math.PI * 2;
+          const tWave = Math.cos(phase);
+          const ph = Number((prof.basePh + tWave * 0.12 + (rnd() - 0.5) * prof.phDrift).toFixed(2));
+          const ec = Number((prof.baseEc - tWave * 0.05 + (rnd() - 0.5) * prof.ecDrift).toFixed(2));
+          const t  = Number((prof.baseT + tWave * 3.1 + (rnd() - 0.5) * 0.9).toFixed(1));
+          const h  = Number(Math.min(92, Math.max(30, prof.baseH - tWave * 14 + (rnd() - 0.5) * 4)).toFixed(1));
+          const aqi = Math.round(86 + rnd() * 11);
+          const ts = Math.floor((Date.UTC(yr, mo - 1, dy, hr, mn) - 28800000) / 1000);
+          logs.push({ ts, src: mn === 0 ? 'T' : 'P', ph, ec, t, h, aqi });
+          phSum += ph; if (ph < phMin) phMin = ph; if (ph > phMax) phMax = ph;
+          ecSum += ec; if (ec < ecMin) ecMin = ec; if (ec > ecMax) ecMax = ec;
+          tSum += t;   if (t < tMin) tMin = t;     if (t > tMax) tMax = t;
+          hSum += h;   if (h < hMin) hMin = h;     if (h > hMax) hMax = h;
+          aqiSum += aqi;
+          if (ph >= 5.5 && ph <= 6.5 && ec >= 1.2 && ec <= 1.5) okN++;
+        }
+      }
+      const n = logs.length || 1;
+      const dEc = Math.floor(rnd() * (mk === m2 ? 4 : 3)) + (mk === m2 ? 1 : 0);
+      const dPhD = mk === m1 ? (2 + Math.floor(rnd() * 3)) : Math.floor(rnd() * 2);
+      const dPhU = rnd() > 0.85 ? 1 : 0;
+      const lowW = (mk === m1 && dy === 14) ? 1 : 0;
+      const tests = Math.max(1, maxHr + 1);
+
+      dailyByMonth[mk][dk] = {
+        d: dk, n, phN: n, ecN: n, cN: n, okN,
+        phSum: Number(phSum.toFixed(2)), phAvg: Number((phSum / n).toFixed(2)), phMin, phMax,
+        ecSum: Number(ecSum.toFixed(2)), ecAvg: Number((ecSum / n).toFixed(2)), ecMin, ecMax,
+        tSum: Number(tSum.toFixed(1)),   tAvg: Number((tSum / n).toFixed(1)),   tMin, tMax,
+        hSum: Number(hSum.toFixed(1)),   hAvg: Number((hSum / n).toFixed(1)),   hMin, hMax,
+        aqiSum, aqiAvg: Math.round(aqiSum / n),
+        dEc, dPhU, dPhD, tests, lowW,
+        phMinT: 5.5, phMaxT: 6.5, ecMinT: 1.2, ecMaxT: 1.5,
+        upd: logs.length ? logs[logs.length - 1].ts : Math.floor(Date.now() / 1000)
+      };
+
+      const mkTs = (hr, mn) => Math.floor((Date.UTC(yr, mo - 1, dy, hr, mn) - 28800000) / 1000);
+      const evs = [];
+      const addEv = (hr, mn, cat, sev, msg, ph, ec, t, h) => {
+        if (hr <= maxHr) evs.push({ ts: mkTs(hr, mn), cat, sev, msg, ph, ec, t, h });
+      };
+      addEv(6, 0, 'TEST_OK', 'ok', `Test OK: pH ${phMin.toFixed(2)} | EC ${ecMax.toFixed(2)} (${Math.round(ecMax * PPM_MULT)} PPM)`, phMin, ecMax, tMin + 0.8, hMax - 2);
+      if (dEc > 0) addEv(9, 1, 'DOSE_EC', 'warn', `Auto Nut A/B Cycle 1/5 (EC ${ecMin.toFixed(2)}, 3s)`, prof.basePh, ecMin, prof.baseT + 0.5, prof.baseH);
+      addEv(10, 18, 'FAN', 'info', `Auto Exhaust Fan ON (${Math.max(29.1, tMax - 0.8).toFixed(1)}°C)`, prof.basePh, prof.baseEc, Math.max(29.1, tMax - 0.8), hMin + 5);
+      if (dPhD > 0) addEv(12, 2, 'DOSE_PHD', 'warn', `Auto pH DOWN Cycle 1/5 (pH ${phMax.toFixed(2)}, 2s)`, phMax, prof.baseEc, tMax - 0.3, hMin + 2);
+      if (hMin <= 42) addEv(13, 35, 'MIST', 'info', `Auto Misting ON (Dry ${Math.round(hMin)}% RH)`, prof.basePh, prof.baseEc, tMax, hMin);
+      if (lowW > 0) {
+        addEv(14, 12, 'LOW_WATER', 'err', 'Low-Water Float Switch tripped — pumps & dosing halted', prof.basePh, prof.baseEc, tMax, hMin);
+        addEv(14, 48, 'LOW_WATER', 'ok', 'Reservoir water level restored — Auto AI resumed', prof.basePh, prof.baseEc, tMax - 0.5, hMin + 4);
+      }
+      addEv(15, 0, 'TEST_OK', 'ok', `Test OK: pH ${(phSum / n).toFixed(2)} | EC ${(ecSum / n).toFixed(2)} (${Math.round((ecSum / n) * PPM_MULT)} PPM)`, Number((phSum / n).toFixed(2)), Number((ecSum / n).toFixed(2)), tMax - 0.4, hMin + 6);
+      addEv(16, 40, 'FAN', 'info', 'Auto Exhaust Fan OFF (cooled to 26.9°C)', prof.basePh, prof.baseEc, 26.9, prof.baseH + 4);
+      addEv(18, 0, 'TEST_OK', 'ok', `Test OK: pH ${(phSum / n).toFixed(2)} | EC ${(ecSum / n).toFixed(2)}`, Number((phSum / n).toFixed(2)), Number((ecSum / n).toFixed(2)), prof.baseT - 1.2, prof.baseH + 7);
+      if (dPhU > 0) addEv(20, 2, 'DOSE_PHU', 'warn', `Auto pH UP Cycle 1/5 (pH ${phMin.toFixed(2)}, 2s)`, phMin, prof.baseEc, tMin + 1.1, hMax - 3);
+      logsByDay[dk] = logs;
+      evtsByDay[dk] = evs.sort((a, b) => b.ts - a.ts);
+    }
+  });
+
+  demoHistoryData = { months: [m0, m1, m2], dailyByMonth, logsByDay, evtsByDay };
+  return demoHistoryData;
+}
+
+async function fetchRecMonths(force = false) {
+  const nowP = getManilaDateParts();
+  if (demoMode) {
+    const dm = ensureDemoHistory();
+    recState.monthsList = [...dm.months];
+    recMonthsLoaded = true;
+    return recState.monthsList;
+  }
+  if (recMonthsLoaded && !force && recState.monthsList.length) return recState.monthsList;
+  const set = new Set([nowP.monthKey]);
+  try {
+    const dev = encodeURIComponent(cloudCfg.devId || '');
+    const data = await fbRequest(`/SmartHydro/devices/${dev}/history/months.json`, 'GET', null, 7000);
+    if (data && typeof data === 'object') {
+      Object.keys(data).forEach((k) => { if (/^\d{4}-\d{2}$/.test(k) && data[k]) set.add(k); });
+    }
+  } catch (e) {
+    setSilentStatus(`⚠️ Records month index error: ${e.message}`, 'warn');
+  }
+  recState.monthsList = Array.from(set).sort().reverse();
+  recMonthsLoaded = true;
+  return recState.monthsList;
+}
+
+async function fetchRecMonthDaily(monthKey, force = false) {
+  if (demoMode) return ensureDemoHistory().dailyByMonth[monthKey] || {};
+  if (!force && recMonthCache.has(monthKey)) return recMonthCache.get(monthKey);
+  try {
+    const dev = encodeURIComponent(cloudCfg.devId || '');
+    const data = await fbRequest(`/SmartHydro/devices/${dev}/history/daily/${encodeURIComponent(monthKey)}.json`, 'GET', null, 8000);
+    const out = (data && typeof data === 'object') ? data : {};
+    recMonthCache.set(monthKey, out);
+    return out;
+  } catch (e) {
+    setSilentStatus(`⚠️ Load ${monthKey} failed: ${e.message}`, 'warn');
+    return {};
+  }
+}
+
+async function fetchRecDayLogs(dateKey, force = false) {
+  if (demoMode) return ensureDemoHistory().logsByDay[dateKey] || [];
+  if (!force && recDayLogsCache.has(dateKey)) return recDayLogsCache.get(dateKey);
+  try {
+    const dev = encodeURIComponent(cloudCfg.devId || '');
+    const data = await fbRequest(`/SmartHydro/devices/${dev}/history/logs/${encodeURIComponent(dateKey)}.json`, 'GET', null, 8000);
+    const arr = (data && typeof data === 'object')
+      ? Object.entries(data).map(([k, v]) => ({ ts: Number((v && v.ts) || k), ...v })).filter((x) => x.ts > 1700000000).sort((a, b) => a.ts - b.ts)
+      : [];
+    recDayLogsCache.set(dateKey, arr);
+    return arr;
+  } catch (_) {
+    return [];
+  }
+}
+
+async function fetchRecDayEvents(dateKey, force = false) {
+  if (demoMode) return ensureDemoHistory().evtsByDay[dateKey] || [];
+  if (!force && recDayEvtsCache.has(dateKey)) return recDayEvtsCache.get(dateKey);
+  try {
+    const dev = encodeURIComponent(cloudCfg.devId || '');
+    const data = await fbRequest(`/SmartHydro/devices/${dev}/history/events/${encodeURIComponent(dateKey)}.json`, 'GET', null, 8000);
+    const arr = (data && typeof data === 'object')
+      ? Object.values(data).filter((x) => x && x.ts > 1700000000).sort((a, b) => b.ts - a.ts)
+      : [];
+    recDayEvtsCache.set(dateKey, arr);
+    return arr;
+  } catch (_) {
+    return [];
+  }
+}
+
+function aggregateDailyList(rows) {
+  const a = {
+    days: 0, n: 0, phN: 0, ecN: 0, cN: 0, okN: 0,
+    phSum: 0, phMin: Infinity, phMax: -Infinity,
+    ecSum: 0, ecMin: Infinity, ecMax: -Infinity,
+    tSum: 0, tMin: Infinity, tMax: -Infinity,
+    hSum: 0, hMin: Infinity, hMax: -Infinity,
+    aqiSum: 0, dEc: 0, dPhU: 0, dPhD: 0, tests: 0, lowW: 0
+  };
+  rows.forEach((r) => {
+    if (!r || typeof r !== 'object') return;
+    const rn = Number(r.n || 0);
+    const rPhN = Number(r.phN !== undefined ? r.phN : rn);
+    const rEcN = Number(r.ecN !== undefined ? r.ecN : rn);
+    const rCN = Number(r.cN !== undefined ? r.cN : rn);
+    if (rn > 0 || Number(r.tests || 0) > 0 || Number(r.dEc || 0) > 0 || Number(r.lowW || 0) > 0) a.days++;
+    a.n += rn;
+    a.okN += Number(r.okN || 0);
+    if (rPhN > 0) {
+      a.phN += rPhN;
+      a.phSum += (r.phSum !== undefined) ? Number(r.phSum) : (Number(r.phAvg || 0) * rPhN);
+      if (Number(r.phMin) > 0.1) a.phMin = Math.min(a.phMin, Number(r.phMin));
+      if (Number(r.phMax) > 0.1) a.phMax = Math.max(a.phMax, Number(r.phMax));
+    }
+    if (rEcN > 0) {
+      a.ecN += rEcN;
+      a.ecSum += (r.ecSum !== undefined) ? Number(r.ecSum) : (Number(r.ecAvg || 0) * rEcN);
+      if (Number(r.ecMin) > 0.01) a.ecMin = Math.min(a.ecMin, Number(r.ecMin));
+      if (Number(r.ecMax) > 0.01) a.ecMax = Math.max(a.ecMax, Number(r.ecMax));
+    }
+    if (rCN > 0) {
+      a.cN += rCN;
+      a.tSum += (r.tSum !== undefined) ? Number(r.tSum) : (Number(r.tAvg || 0) * rCN);
+      a.hSum += (r.hSum !== undefined) ? Number(r.hSum) : (Number(r.hAvg || 0) * rCN);
+      if (r.tMin !== undefined) a.tMin = Math.min(a.tMin, Number(r.tMin));
+      if (r.tMax !== undefined) a.tMax = Math.max(a.tMax, Number(r.tMax));
+      if (r.hMin !== undefined) a.hMin = Math.min(a.hMin, Number(r.hMin));
+      if (r.hMax !== undefined) a.hMax = Math.max(a.hMax, Number(r.hMax));
+      a.aqiSum += Number(r.aqiSum || 0);
+    }
+    a.dEc += Number(r.dEc || 0);
+    a.dPhU += Number(r.dPhU || 0);
+    a.dPhD += Number(r.dPhD || 0);
+    a.tests += Number(r.tests || 0);
+    a.lowW += Number(r.lowW || 0);
+  });
+  a.phAvg = a.phN > 0 ? a.phSum / a.phN : null;
+  a.ecAvg = a.ecN > 0 ? a.ecSum / a.ecN : null;
+  a.tAvg  = a.cN > 0 ? a.tSum / a.cN : null;
+  a.hAvg  = a.cN > 0 ? a.hSum / a.cN : null;
+  a.aqiAvg = a.cN > 0 ? Math.round(a.aqiSum / a.cN) : null;
+  const okDen = Math.min(a.phN, a.ecN);
+  a.okPct = okDen > 0 ? Math.min(100, Math.round((a.okN / okDen) * 100)) : null;
+  ['phMin','phMax','ecMin','ecMax','tMin','tMax','hMin','hMax'].forEach((k) => { if (!isFinite(a[k])) a[k] = null; });
+  return a;
+}
+
+function getRecTargets() {
+  const st = window.__SH_LAST_STATUS__ || {};
+  return {
+    phMin: Number(st.phMin ?? 5.5),
+    phMax: Number(st.phMax ?? 6.5),
+    ecMin: Number(st.ecMin ?? 1.2),
+    ecMax: Number(st.ecMax ?? 1.5),
+    tFanOn: Number(st.tFanOn ?? 29.0),
+    hMistOn: Number(st.hMistOn ?? 35),
+    simMode: !!st.simMode
+  };
+}
+
+function setRecBadge(id, text, isWarn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerText = text;
+  el.className = 't-badge' + (isWarn ? ' warn' : '');
+}
+
+function setRecMode(mode) {
+  ensureRecDefaults();
+  recState.mode = mode;
+  recState.hoverIdx = -1;
+  ['day', 'week', 'month', 'all'].forEach((m) => {
+    const b = document.getElementById('recMode-' + m);
+    if (b) b.classList.toggle('active', m === mode);
+  });
+  syncRecPickers();
+  loadRecordsView(false);
+}
+
+function syncRecPickers() {
+  const di = document.getElementById('recDateInput');
+  const ms = document.getElementById('recMonthSelect');
+  const al = document.getElementById('recAllLabel');
+  const pb = document.getElementById('recPrevBtn');
+  const nb = document.getElementById('recNextBtn');
+  if (di) { di.style.display = (recState.mode === 'day' || recState.mode === 'week') ? 'block' : 'none'; di.value = recState.dateKey; }
+  if (ms) {
+    ms.style.display = (recState.mode === 'month') ? 'block' : 'none';
+    const opts = new Set(recState.monthsList);
+    opts.add(recState.monthKey);
+    const sorted = Array.from(opts).sort().reverse();
+    ms.innerHTML = sorted.map((mk) => `<option value="${mk}"${mk === recState.monthKey ? ' selected' : ''}>${fmtMonthLabel(mk)}</option>`).join('');
+  }
+  if (al) al.style.display = (recState.mode === 'all') ? 'block' : 'none';
+  if (pb) pb.style.display = (recState.mode === 'all') ? 'none' : 'inline-block';
+  if (nb) nb.style.display = (recState.mode === 'all') ? 'none' : 'inline-block';
+}
+
+function stepRecPeriod(delta) {
+  ensureRecDefaults();
+  if (recState.mode === 'day') recState.dateKey = addDaysToKey(recState.dateKey, delta);
+  else if (recState.mode === 'week') recState.dateKey = addDaysToKey(recState.dateKey, delta * 7);
+  else if (recState.mode === 'month') recState.monthKey = addMonthsToKey(recState.monthKey, delta);
+  if (recState.mode !== 'month') recState.monthKey = recState.dateKey.slice(0, 7);
+  recState.hoverIdx = -1;
+  syncRecPickers();
+  loadRecordsView(false);
+}
+
+function onRecDatePick() {
+  const v = (document.getElementById('recDateInput') || {}).value;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    recState.dateKey = v;
+    recState.monthKey = v.slice(0, 7);
+    recState.hoverIdx = -1;
+    loadRecordsView(false);
+  }
+}
+
+function onRecMonthPick() {
+  const v = (document.getElementById('recMonthSelect') || {}).value;
+  if (/^\d{4}-\d{2}$/.test(v)) {
+    recState.monthKey = v;
+    recState.hoverIdx = -1;
+    loadRecordsView(false);
+  }
+}
+
+function setRecMetric(metric) {
+  recState.metric = metric;
+  recState.hoverIdx = -1;
+  const bw = document.getElementById('recMet-water');
+  const bc = document.getElementById('recMet-climate');
+  if (bw) bw.classList.toggle('active', metric === 'water');
+  if (bc) bc.classList.toggle('active', metric === 'climate');
+  const leg = document.getElementById('recLegendRow');
+  if (leg) {
+    leg.innerHTML = metric === 'water'
+      ? '<div class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span>pH (Left)</div><div class="leg-item"><span class="leg-dot" style="background:#4ade80;"></span>EC mS/cm (Right)</div><div class="leg-item"><span class="leg-dot" style="background:rgba(56,189,248,.32);border:1px dashed #38bdf8;"></span>pH Target Band</div>'
+      : '<div class="leg-item"><span class="leg-dot" style="background:#f59e0b;"></span>Temp °C (Left)</div><div class="leg-item"><span class="leg-dot" style="background:#a855f7;"></span>RH % (Right)</div><div class="leg-item"><span class="leg-dot" style="background:rgba(74,222,128,.22);border:1px dashed #4ade80;"></span>Lettuce Ideal 18–26°C</div>';
+  }
+  drawRecChart();
+}
+
+function setRecEvtFilter(flt, btn) {
+  recState.evtFilter = flt;
+  document.querySelectorAll('.rec-flt').forEach((b) => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRecEventsList();
+}
+
+function drillToDay(dateKey) {
+  recState.dateKey = dateKey;
+  recState.monthKey = dateKey.slice(0, 7);
+  setRecMode('day');
+}
+
+function drillToMonth(monthKey) {
+  recState.monthKey = monthKey;
+  setRecMode('month');
+}
+
+function openInspectedBatchHistory() {
+  const b = window.__SH_INSPECTED_BATCH__;
+  if (!b || !b.sown) return;
+  const p = getManilaDateParts(Number(b.sown) * 1000);
+  recState.monthKey = p.monthKey;
+  recState.dateKey = p.dateKey;
+  switchTab('records');
+  setRecMode('month');
+}
+
+async function loadRecordsView(force = false) {
+  clearTimeout(window.__SH_REC_TIMER__);
+  ensureRecDefaults();
+  bindRecChartPointer();
+  const mySeq = ++recState.reqSeq;
+  if (force) {
+    recMonthCache.clear();
+    recDayLogsCache.clear();
+    recDayEvtsCache.clear();
+    recMonthsLoaded = false;
+  }
+  const badge = document.getElementById('recSyncBadge');
+  if (badge) badge.innerText = demoMode ? 'DEMO 3-MO' : 'LOADING...';
+
+  await fetchRecMonths(force);
+  if (mySeq !== recState.reqSeq) return;
+  syncRecPickers();
+
+  const tgt = getRecTargets();
+  const notice = document.getElementById('recNoticeBox');
+  const breakPanel = document.getElementById('recBreakdownPanel');
+  const evtsPanel = document.getElementById('recEventsPanel');
+  const devLabel = demoMode ? 'HS_DEMO01' : (cloudCfg.devId || 'UNIT');
+
+  let agg = aggregateDailyList([]);
+  let titleStr = '';
+  let metaStr = '';
+  let hasData = false;
+
+  if (recState.mode === 'day') {
+    const dk = recState.dateKey;
+    const mk = dk.slice(0, 7);
+    const [mMap, logs, evts] = await Promise.all([
+      fetchRecMonthDaily(mk, force),
+      fetchRecDayLogs(dk, force),
+      fetchRecDayEvents(dk, force)
+    ]);
+    if (mySeq !== recState.reqSeq) return;
+    recState.curLogs = logs;
+    recState.curEvents = evts;
+
+    if (mMap && mMap[dk]) {
+      agg = aggregateDailyList([mMap[dk]]);
+    } else if (logs.length) {
+      const synth = { d: dk, n: 0, phN: 0, ecN: 0, cN: 0, okN: 0, phSum: 0, phMin: 99, phMax: 0, ecSum: 0, ecMin: 99, ecMax: 0, tSum: 0, tMin: 99, tMax: -99, hSum: 0, hMin: 99, hMax: 0, aqiSum: 0, dEc: 0, dPhU: 0, dPhD: 0, tests: 0, lowW: 0 };
+      logs.forEach((p) => {
+        synth.n++;
+        const vp = p.ph !== null && p.ph !== undefined && Number(p.ph) > 0.5;
+        const ve = p.ec !== null && p.ec !== undefined && Number(p.ec) > 0.02;
+        if (vp) { const v = Number(p.ph); synth.phN++; synth.phSum += v; synth.phMin = Math.min(synth.phMin, v); synth.phMax = Math.max(synth.phMax, v); }
+        if (ve) { const v = Number(p.ec); synth.ecN++; synth.ecSum += v; synth.ecMin = Math.min(synth.ecMin, v); synth.ecMax = Math.max(synth.ecMax, v); }
+        if (vp && ve && p.ph >= tgt.phMin && p.ph <= tgt.phMax && p.ec >= tgt.ecMin && p.ec <= tgt.ecMax) synth.okN++;
+        if (p.t !== null && p.t !== undefined) { const t = Number(p.t), h = Number(p.h ?? 0); synth.cN++; synth.tSum += t; synth.tMin = Math.min(synth.tMin, t); synth.tMax = Math.max(synth.tMax, t); synth.hSum += h; synth.hMin = Math.min(synth.hMin, h); synth.hMax = Math.max(synth.hMax, h); synth.aqiSum += Number(p.aqi || 0); }
+        if (p.src === 'T') synth.tests++;
+      });
+      agg = aggregateDailyList([synth]);
+    }
+    hasData = agg.n > 0 || logs.length > 0 || evts.length > 0;
+    const dt = new Date(parseDateKeyUTC(dk));
+    titleStr = `📅 ${REC_DAY_NAMES[dt.getUTCDay()]}, ${fmtShortDateLabel(dk)}, ${dt.getUTCFullYear()}`;
+    metaStr = `${logs.length} readings • ${evts.length} events`;
+
+    recState.chartPoints = logs.map((p) => ({
+      xLbl: fmtManilaTimeShort(p.ts),
+      tipTitle: `${fmtManilaTimeShort(p.ts)} (${p.src === 'T' ? 'Auto Test' : 'Log'})`,
+      ph: (p.ph !== null && p.ph !== undefined && Number(p.ph) > 0.5) ? Number(p.ph) : null,
+      ec: (p.ec !== null && p.ec !== undefined && Number(p.ec) > 0.02) ? Number(p.ec) : null,
+      t:  (p.t !== null && p.t !== undefined) ? Number(p.t) : null,
+      h:  (p.h !== null && p.h !== undefined) ? Number(p.h) : null,
+      extra: `AQI ${p.aqi ?? '--'}`
+    }));
+
+    if (breakPanel) breakPanel.style.display = 'none';
+    if (evtsPanel) evtsPanel.style.display = 'block';
+    renderRecEventsList();
+    renderRecRawTable();
+
+    recState.lastExportName = `SmartHydro_${devLabel}_Day_${dk}.csv`;
+    recState.lastExportHeaders = ['Date','Time (Manila)','Type','pH','EC (mS/cm)','PPM (x700)','Temp (C)','Humidity (%RH)','AQI'];
+    recState.lastExportRows = logs.map((p) => [
+      dk, fmtManilaTimeShort(p.ts), p.src === 'T' ? 'Auto Test' : 'Periodic',
+      p.ph ?? '', p.ec ?? '', (p.ec ? Math.round(p.ec * PPM_MULT) : ''), p.t ?? '', p.h ?? '', p.aqi ?? ''
+    ]);
+  } else if (recState.mode === 'week') {
+    const keys = getWeekRangeKeys(recState.dateKey);
+    const neededMonths = Array.from(new Set(keys.map((k) => k.slice(0, 7))));
+    const maps = await Promise.all(neededMonths.map((mk) => fetchRecMonthDaily(mk, force)));
+    if (mySeq !== recState.reqSeq) return;
+    const merged = Object.assign({}, ...maps);
+    const rows = keys.map((k) => merged[k]).filter(Boolean);
+    agg = aggregateDailyList(rows);
+    hasData = rows.length > 0;
+    titleStr = `📆 Week: ${fmtShortDateLabel(keys[0])} – ${fmtShortDateLabel(keys[6])}, ${keys[6].slice(0, 4)}`;
+    metaStr = `${rows.length}/7 days recorded • ${agg.n} samples`;
+
+    recState.chartPoints = keys.map((k) => {
+      const r = merged[k];
+      const dt = new Date(parseDateKeyUTC(k));
+      const ra = r ? aggregateDailyList([r]) : null;
+      return {
+        xLbl: `${REC_DAY_NAMES[dt.getUTCDay()]} ${k.slice(8)}`,
+        tipTitle: `${REC_DAY_NAMES[dt.getUTCDay()]} ${fmtShortDateLabel(k)}`,
+        ph: ra ? ra.phAvg : null, ec: ra ? ra.ecAvg : null, t: ra ? ra.tAvg : null, h: ra ? ra.hAvg : null,
+        extra: ra ? `Doses ${ra.dEc + ra.dPhU + ra.dPhD} • OK ${ra.okPct ?? '--'}%` : 'No data'
+      };
+    });
+
+    if (breakPanel) breakPanel.style.display = 'block';
+    if (evtsPanel) evtsPanel.style.display = 'none';
+    document.getElementById('recBreakTitle').innerText = '📅 Weekly Daily Averages (Tap day)';
+    renderRecBreakdownDays(keys, merged);
+
+    recState.lastExportName = `SmartHydro_${devLabel}_Week_${keys[0]}_to_${keys[6]}.csv`;
+    recState.lastExportHeaders = ['Date','Samples','Avg pH','Min pH','Max pH','Avg EC','Min EC','Max EC','Avg Temp (C)','Avg RH (%)','In-Target %','Tests','Nut A/B','pH UP','pH DOWN','Low Water'];
+    recState.lastExportRows = keys.map((k) => {
+      const r = merged[k]; if (!r) return [k,0,'','','','','','','','','',0,0,0,0,0];
+      const ra = aggregateDailyList([r]);
+      return [k, ra.n, ra.phAvg !== null ? ra.phAvg.toFixed(2) : '', ra.phMin !== null ? ra.phMin.toFixed(2) : '', ra.phMax !== null ? ra.phMax.toFixed(2) : '', ra.ecAvg !== null ? ra.ecAvg.toFixed(2) : '', ra.ecMin !== null ? ra.ecMin.toFixed(2) : '', ra.ecMax !== null ? ra.ecMax.toFixed(2) : '', ra.tAvg !== null ? ra.tAvg.toFixed(1) : '', ra.hAvg !== null ? ra.hAvg.toFixed(1) : '', ra.okPct ?? '', ra.tests, ra.dEc, ra.dPhU, ra.dPhD, ra.lowW];
+    });
+  } else if (recState.mode === 'month') {
+    const mk = recState.monthKey;
+    const mMap = await fetchRecMonthDaily(mk, force);
+    if (mySeq !== recState.reqSeq) return;
+    const [yr, mo] = mk.split('-').map(Number);
+    const daysInMo = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+    const keys = [];
+    for (let dy = 1; dy <= daysInMo; dy++) keys.push(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
+    const rows = keys.map((k) => mMap[k]).filter(Boolean);
+    agg = aggregateDailyList(rows);
+    hasData = rows.length > 0;
+    titleStr = `🗓️ Month: ${fmtMonthLabel(mk)}`;
+    metaStr = `${rows.length}/${daysInMo} days recorded • ${agg.n} samples`;
+
+    recState.chartPoints = keys.map((k) => {
+      const r = mMap[k];
+      const ra = r ? aggregateDailyList([r]) : null;
+      return {
+        xLbl: String(Number(k.slice(8))),
+        tipTitle: `${fmtShortDateLabel(k)}, ${yr}`,
+        ph: ra ? ra.phAvg : null, ec: ra ? ra.ecAvg : null, t: ra ? ra.tAvg : null, h: ra ? ra.hAvg : null,
+        extra: ra ? `Doses ${ra.dEc + ra.dPhU + ra.dPhD} • OK ${ra.okPct ?? '--'}%` : 'No data'
+      };
+    });
+
+    if (breakPanel) breakPanel.style.display = 'block';
+    if (evtsPanel) evtsPanel.style.display = 'none';
+    document.getElementById('recBreakTitle').innerText = `📅 ${fmtMonthLabel(mk)} — Daily Averages`;
+    renderRecBreakdownDays([...keys].reverse(), mMap);
+
+    recState.lastExportName = `SmartHydro_${devLabel}_Month_${mk}.csv`;
+    recState.lastExportHeaders = ['Date','Samples','Avg pH','Min pH','Max pH','Avg EC','Min EC','Max EC','Avg Temp (C)','Avg RH (%)','In-Target %','Tests','Nut A/B','pH UP','pH DOWN','Low Water'];
+    recState.lastExportRows = keys.filter((k) => mMap[k]).map((k) => {
+      const ra = aggregateDailyList([mMap[k]]);
+      return [k, ra.n, ra.phAvg !== null ? ra.phAvg.toFixed(2) : '', ra.phMin !== null ? ra.phMin.toFixed(2) : '', ra.phMax !== null ? ra.phMax.toFixed(2) : '', ra.ecAvg !== null ? ra.ecAvg.toFixed(2) : '', ra.ecMin !== null ? ra.ecMin.toFixed(2) : '', ra.ecMax !== null ? ra.ecMax.toFixed(2) : '', ra.tAvg !== null ? ra.tAvg.toFixed(1) : '', ra.hAvg !== null ? ra.hAvg.toFixed(1) : '', ra.okPct ?? '', ra.tests, ra.dEc, ra.dPhU, ra.dPhD, ra.lowW];
+    });
+  } else {
+    const months = [...recState.monthsList].sort();
+    const maps = await Promise.all(months.map((mk) => fetchRecMonthDaily(mk, force)));
+    if (mySeq !== recState.reqSeq) return;
+    const allRows = [];
+    const monthSummaries = months.map((mk, idx) => {
+      const rows = Object.values(maps[idx] || {});
+      rows.forEach((r) => allRows.push(r));
+      return { mk, agg: aggregateDailyList(rows) };
+    });
+    agg = aggregateDailyList(allRows);
+    hasData = allRows.length > 0;
+    titleStr = `📚 Previous Months (${months.length} ${months.length === 1 ? 'month' : 'months'})`;
+    metaStr = `${agg.days} total days • ${agg.n} samples`;
+
+    recState.chartPoints = monthSummaries.map(({ mk, agg: ma }) => ({
+      xLbl: fmtMonthLabel(mk).replace(' 20', " '"),
+      tipTitle: fmtMonthLabel(mk),
+      ph: ma.phAvg, ec: ma.ecAvg, t: ma.tAvg, h: ma.hAvg,
+      extra: `${ma.days}d • Doses ${ma.dEc + ma.dPhU + ma.dPhD} • OK ${ma.okPct ?? '--'}%`
+    }));
+
+    if (breakPanel) breakPanel.style.display = 'block';
+    if (evtsPanel) evtsPanel.style.display = 'none';
+    document.getElementById('recBreakTitle').innerText = '📚 Monthly Comparison (Tap month)';
+    const tb = document.getElementById('recBreakTbody');
+    if (tb) {
+      tb.innerHTML = [...monthSummaries].reverse().map(({ mk, agg: ma }) => {
+        const doses = ma.dEc + ma.dPhU + ma.dPhD;
+        return `<tr class="rec-tbl-row" onclick="drillToMonth('${mk}')">
+          <td><b>${fmtMonthLabel(mk)}</b><div style="font-size:.6rem;color:#94a3b8;">${ma.days}d</div></td>
+          <td class="tnum" style="color:#38bdf8;font-weight:800;">${ma.phAvg !== null ? ma.phAvg.toFixed(2) : '--'}</td>
+          <td class="tnum" style="color:#4ade80;font-weight:800;">${ma.ecAvg !== null ? ma.ecAvg.toFixed(2) : '--'}</td>
+          <td class="tnum" style="color:#fbbf24;">${ma.tAvg !== null ? ma.tAvg.toFixed(1) + '°' : '--'}</td>
+          <td class="tnum">${doses}</td>
+          <td class="tnum" style="font-weight:800;color:${(ma.okPct ?? 0) >= 80 ? '#4ade80' : '#fde68a'};">${ma.okPct !== null ? ma.okPct + '%' : '--'}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" style="text-align:center;padding:16px;color:#94a3b8;">No monthly records yet.</td></tr>';
+    }
+
+    recState.lastExportName = `SmartHydro_${devLabel}_AllMonths.csv`;
+    recState.lastExportHeaders = ['Month','Days','Samples','Avg pH','Min pH','Max pH','Avg EC','Min EC','Max EC','Avg Temp (C)','Avg RH (%)','In-Target %','Tests','Nut A/B','pH UP','pH DOWN','Low Water'];
+    recState.lastExportRows = [...monthSummaries].reverse().map(({ mk, agg: ma }) => [
+      mk, ma.days, ma.n, ma.phAvg !== null ? ma.phAvg.toFixed(2) : '', ma.phMin !== null ? ma.phMin.toFixed(2) : '', ma.phMax !== null ? ma.phMax.toFixed(2) : '', ma.ecAvg !== null ? ma.ecAvg.toFixed(2) : '', ma.ecMin !== null ? ma.ecMin.toFixed(2) : '', ma.ecMax !== null ? ma.ecMax.toFixed(2) : '', ma.tAvg !== null ? ma.tAvg.toFixed(1) : '', ma.hAvg !== null ? ma.hAvg.toFixed(1) : '', ma.okPct ?? '', ma.tests, ma.dEc, ma.dPhU, ma.dPhD, ma.lowW
+    ]);
+  }
+
+  document.getElementById('recPeriodTitle').innerText = titleStr;
+  document.getElementById('recSampleMeta').innerText = metaStr;
+  if (badge) badge.innerText = demoMode ? 'DEMO 3-MO' : (hasData ? 'SYNCED' : 'NO DATA');
+
+  if (notice) {
+    if (!demoMode && tgt.simMode) {
+      notice.style.display = 'block';
+      notice.innerHTML = '🧪 <b>Simulation Mode is ON sa ESP32:</b> Pansamantalang naka-pause ang pag-save sa Cloud Average para hindi mahaluan ng fake test values ang totoong harvest record ng lettuce mo. I-off ang Sim Mode kapag nakakabit na ang real probes.';
+    } else if (!hasData && !demoMode) {
+      notice.style.display = 'block';
+      notice.innerHTML = 'ℹ️ <b>Wala pang saved cloud record para sa petsang ito.</b> Siguraduhing naka-flash na ang <b>v11.3 firmware</b> sa ESP32-S3, naka-sync ang <b>DS3231/NTP Manila time</b>, at connected sa WiFi + Firebase. Awtomatiko itong maglo-log tuwing 15 min at pagkatapos ng bawat Auto pH/EC Test!';
+    } else {
+      notice.style.display = 'none';
+    }
+  }
+
+  renderRecKpis(agg, tgt);
+  renderRecInsights(agg, tgt, hasData);
+  drawRecChart();
+}
+
+function renderRecKpis(a, tgt) {
+  document.getElementById('rkPhVal').innerText = a.phAvg !== null ? a.phAvg.toFixed(2) : '--';
+  document.getElementById('rkPhSub').innerText = a.phAvg !== null ? `Min ${a.phMin.toFixed(2)} • Max ${a.phMax.toFixed(2)}` : `Target ${tgt.phMin.toFixed(1)}–${tgt.phMax.toFixed(1)}`;
+  if (a.phAvg === null) setRecBadge('rkPhBadge', 'NO DATA', true);
+  else if (a.phAvg < tgt.phMin) setRecBadge('rkPhBadge', 'LOW', true);
+  else if (a.phAvg > tgt.phMax) setRecBadge('rkPhBadge', 'HIGH', true);
+  else setRecBadge('rkPhBadge', 'OPTIMAL', false);
+
+  document.getElementById('rkEcVal').innerText = a.ecAvg !== null ? a.ecAvg.toFixed(2) : '--';
+  document.getElementById('rkEcSub').innerText = a.ecAvg !== null ? `${Math.round(a.ecAvg * PPM_MULT)} PPM • ${a.ecMin.toFixed(2)}–${a.ecMax.toFixed(2)}` : `Target ${tgt.ecMin.toFixed(1)}–${tgt.ecMax.toFixed(1)}`;
+  if (a.ecAvg === null) setRecBadge('rkEcBadge', 'NO DATA', true);
+  else if (a.ecAvg < tgt.ecMin) setRecBadge('rkEcBadge', 'LOW', true);
+  else if (a.ecAvg > tgt.ecMax) setRecBadge('rkEcBadge', 'HIGH', true);
+  else setRecBadge('rkEcBadge', 'OPTIMAL', false);
+
+  document.getElementById('rkTempVal').innerText = a.tAvg !== null ? `${a.tAvg.toFixed(1)}°C` : '--';
+  document.getElementById('rkTempSub').innerText = a.tAvg !== null ? `Min ${a.tMin.toFixed(1)}° • Max ${a.tMax.toFixed(1)}°` : 'Ideal 18–26°C';
+  if (a.tAvg === null) setRecBadge('rkTempBadge', 'NO DATA', true);
+  else if (a.tAvg >= tgt.tFanOn) setRecBadge('rkTempBadge', 'HOT', true);
+  else if (a.tAvg > 26.5) setRecBadge('rkTempBadge', 'WARM', true);
+  else setRecBadge('rkTempBadge', 'GOOD', false);
+
+  document.getElementById('rkHumVal').innerText = a.hAvg !== null ? `${a.hAvg.toFixed(0)}%` : '--';
+  document.getElementById('rkHumSub').innerText = a.hAvg !== null ? `Min ${a.hMin.toFixed(0)}% • Max ${a.hMax.toFixed(0)}%` : 'Ideal 50–70% RH';
+  if (a.hAvg === null) setRecBadge('rkHumBadge', 'NO DATA', true);
+  else if (a.hAvg < tgt.hMistOn) setRecBadge('rkHumBadge', 'DRY', true);
+  else if (a.hAvg > 80) setRecBadge('rkHumBadge', 'HUMID', true);
+  else setRecBadge('rkHumBadge', 'PERFECT', false);
+
+  document.getElementById('rsOkPct').innerText = a.okPct !== null ? `${a.okPct}%` : '--%';
+  document.getElementById('rsTests').innerText = a.tests;
+  document.getElementById('rsDEc').innerText = a.dEc;
+  document.getElementById('rsDPhU').innerText = a.dPhU;
+  document.getElementById('rsDPhD').innerText = a.dPhD;
+  document.getElementById('rsLowW').innerText = a.lowW;
+}
+
+function renderRecInsights(a, tgt, hasData) {
+  const box = document.getElementById('recInsightList');
+  if (!box) return;
+  if (!hasData || (a.phAvg === null && a.ecAvg === null && a.tAvg === null)) {
+    setRecBadge('recScoreBadge', 'WAITING', true);
+    box.innerHTML = '<div class="rec-ins">Maghintay ng ilang logged readings (o subukan ang <b>Demo Mode</b>) para makita ang automatic Lettuce Propagation recommendations.</div>';
+    return;
+  }
+  const items = [];
+  let score = 100;
+
+  if (a.phAvg !== null) {
+    if (a.phAvg < tgt.phMin) {
+      score -= 18;
+      items.push({ cls: 'warn', txt: `⬆️ <b>Mababa ang Avg pH (${a.phAvg.toFixed(2)}):</b> Nasa ibaba ng target (${tgt.phMin.toFixed(1)}–${tgt.phMax.toFixed(1)}). Puwedeng magka-Calcium deficiency (tipburn) ang lettuce. I-check ang pH UP dosing o bawasan nang bahagya ang pH DOWN burst.` });
+    } else if (a.phAvg > tgt.phMax) {
+      score -= 18;
+      items.push({ cls: 'warn', txt: `⬇️ <b>Mataas ang Avg pH (${a.phAvg.toFixed(2)}):</b> Lampas sa target (${tgt.phMin.toFixed(1)}–${tgt.phMax.toFixed(1)}). Hirap humigop ng Iron/Micronutrients (maninilaw ang dahon). I-check ang pH DOWN tank o raw water alkalinity.` });
+    } else if (a.phAvg > 6.3) {
+      score -= 6;
+      items.push({ cls: '', txt: `💧 <b>pH Medyo Nasa Upper Edge (${a.phAvg.toFixed(2)}):</b> Pasok pa sa target, pero para sa pinaka-mabilis na paglaki ng lettuce seedlings, ideal i-center sa <b>5.8–6.1 pH</b>.` });
+    }
+    if (a.phMax !== null && a.phMin !== null && (a.phMax - a.phMin) > 0.8) {
+      score -= 10;
+      items.push({ cls: 'warn', txt: `〰️ <b>Malawak ang pH Swing (${a.phMin.toFixed(2)} → ${a.phMax.toFixed(2)}):</b> Babaan ng 1s ang pH UP/DOWN burst o habaan ang Mixing time para hindi mag-overshoot ang dosing.` });
+    }
+  }
+
+  if (a.ecAvg !== null) {
+    if (a.ecAvg < tgt.ecMin) {
+      score -= 14;
+      items.push({ cls: 'warn', txt: `⚡ <b>Mababa ang Avg EC (${a.ecAvg.toFixed(2)} / ${Math.round(a.ecAvg * PPM_MULT)} PPM):</b> Kung <i>seedling</i> (Day 1–14) pa lang, ok ang 0.8–1.2 EC; kung <i>grow-out lettuce</i> na, itaas ang Nut A/B dose o i-check kung ubos na ang concentrate tank.` });
+    } else if (a.ecAvg > tgt.ecMax) {
+      score -= 14;
+      items.push({ cls: 'warn', txt: `⚠️ <b>Mataas ang Avg EC (${a.ecAvg.toFixed(2)} / ${Math.round(a.ecAvg * PPM_MULT)} PPM):</b> Panganib sa root burn at tipburn sa mainit na panahon! Magdagdag ng malinis na tubig (top-up) para bumaba sa target.` });
+    } else if (a.ecAvg > 1.55) {
+      items.push({ cls: '', txt: `🌿 <b>EC Note (${a.ecAvg.toFixed(2)}):</b> Maganda para sa mature Romaine/Crisphead, pero kung bagong lipat na seedling pa lang, mas ligtas ibaba sa <b>1.0–1.2 EC</b>.` });
+    }
+  }
+
+  if (a.tAvg !== null) {
+    if (a.tAvg >= 29.0 || (a.tMax !== null && a.tMax >= 33.0)) {
+      score -= 18;
+      items.push({ cls: 'err', txt: `🌡️ <b>Heat Stress Risk (Avg ${a.tAvg.toFixed(1)}°C${a.tMax !== null ? ', Peak ' + a.tMax.toFixed(1) + '°C' : ''}):</b> Puwedeng mag-bolting (pumait) o magka-tipburn ang lettuce. Ibaba ang <b>Fan ON Temp</b> sa 27–28°C, dagdagan ng shade net, at siguraduhing tuloy-tuloy ang circulation tuwing tanghali.` });
+    } else if (a.tAvg > 27.0) {
+      score -= 6;
+      items.push({ cls: '', txt: `☀️ <b>Medyo Mainit (Avg ${a.tAvg.toFixed(1)}°C):</b> Typical sa PH climate — panatilihing malakas ang exhaust fan at bahagyang ibaba ang EC (~1.2–1.3) kapag mainit ang tanghali.` });
+    }
+  }
+
+  if (a.hAvg !== null) {
+    if (a.hAvg < 42) {
+      score -= 8;
+      items.push({ cls: 'warn', txt: `💨 <b>Tuyo ang Hangin (Avg ${a.hAvg.toFixed(0)}% RH):</b> Mabilis mauhaw ang dahon at tataas ang EC. Itaas ang Mist ON trigger (hal. 40–45% RH).` });
+    } else if (a.hAvg > 80) {
+      score -= 8;
+      items.push({ cls: 'warn', txt: `🍄 <b>Masyadong Humid (Avg ${a.hAvg.toFixed(0)}% RH):</b> Iwas fungal/downy mildew at tipburn — palakasin ang exhaust airflow.` });
+    }
+  }
+
+  if (a.dPhD >= 6 && a.dPhD > a.dPhU * 3) {
+    items.push({ cls: '', txt: `🧪 <b>pH DOWN Usage (${a.dPhD}×):</b> Normal umakyat ang pH habang malakas humigop ng nitrate ang lettuce, pero i-double check ang raw water (tap/deepwell) kung mataas ang alkalinity.` });
+  }
+  if (a.lowW > 0) {
+    score -= 15;
+    items.push({ cls: 'err', txt: `🛡️ <b>Low-Water Safety Halts (${a.lowW}×):</b> May pagkakataong bumaba ang tangke — paikliin ang refill interval o magkabit ng mechanical float top-up valve.` });
+  }
+  if (items.length === 0) {
+    items.push({ cls: '', txt: `✅ <b>Napakagandang Stability!</b> Pasok ang average pH (${a.phAvg !== null ? a.phAvg.toFixed(2) : '--'}), EC (${a.ecAvg !== null ? a.ecAvg.toFixed(2) : '--'}), at klima sa target. I-keep ang settings na ito bilang reference recipe para sa susunod na lettuce batch!` });
+  } else if (a.okPct !== null && a.okPct >= 85) {
+    items.unshift({ cls: '', txt: `✅ <b>${a.okPct}% In-Target Stability:</b> Maganda ang pangkalahatang kontrol ng pH at EC sa period na ito.` });
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const grade = score >= 88 ? `A • ${score}%` : (score >= 74 ? `B • ${score}%` : (score >= 58 ? `C • ${score}%` : `D • ${score}%`));
+  setRecBadge('recScoreBadge', grade, score < 74);
+  box.innerHTML = items.map((it) => `<div class="rec-ins${it.cls ? ' ' + it.cls : ''}">${it.txt}</div>`).join('');
+}
+
+function renderRecBreakdownDays(keys, dayMap) {
+  const tb = document.getElementById('recBreakTbody');
+  if (!tb) return;
+  const htmlRows = [];
+  keys.forEach((k) => {
+    const r = dayMap[k];
+    if (!r) return;
+    const ra = aggregateDailyList([r]);
+    const dt = new Date(parseDateKeyUTC(k));
+    const doses = ra.dEc + ra.dPhU + ra.dPhD;
+    htmlRows.push(`<tr class="rec-tbl-row" onclick="drillToDay('${k}')">
+      <td><b>${fmtShortDateLabel(k)}</b><div style="font-size:.6rem;color:#94a3b8;">${REC_DAY_NAMES[dt.getUTCDay()]}</div></td>
+      <td class="tnum" style="color:#38bdf8;font-weight:800;">${ra.phAvg !== null ? ra.phAvg.toFixed(2) : '--'}</td>
+      <td class="tnum" style="color:#4ade80;font-weight:800;">${ra.ecAvg !== null ? ra.ecAvg.toFixed(2) : '--'}</td>
+      <td class="tnum" style="color:#fbbf24;">${ra.tAvg !== null ? ra.tAvg.toFixed(1) + '°' : '--'}</td>
+      <td class="tnum">${doses}${ra.lowW ? ' <span style="color:#f87171;">⚠️</span>' : ''}</td>
+      <td class="tnum" style="font-weight:800;color:${(ra.okPct ?? 0) >= 80 ? '#4ade80' : '#fde68a'};">${ra.okPct !== null ? ra.okPct + '%' : '--'}</td>
+    </tr>`);
+  });
+  tb.innerHTML = htmlRows.join('') || '<tr><td colspan="6" style="text-align:center;padding:16px;color:#94a3b8;">Walang daily record sa period na ito.</td></tr>';
+}
+
+function matchEvtFilter(cat, flt) {
+  if (flt === 'ALL') return true;
+  const c = String(cat || '');
+  if (flt === 'TEST') return c.startsWith('TEST');
+  if (flt === 'DOSE') return c.startsWith('DOSE');
+  if (flt === 'CLIM') return c === 'FAN' || c === 'MIST';
+  if (flt === 'SAFE') return c === 'LOW_WATER' || c === 'VALVE' || c === 'BOOT';
+  if (flt === 'MAN')  return c === 'MANUAL' || c === 'CONFIG';
+  return true;
+}
+
+function renderRecEventsList() {
+  const box = document.getElementById('recEvtList');
+  const cntEl = document.getElementById('recEvtCount');
+  if (!box) return;
+  const filtered = (recState.curEvents || []).filter((e) => matchEvtFilter(e.cat, recState.evtFilter));
+  if (cntEl) cntEl.innerText = filtered.length;
+  if (!filtered.length) {
+    box.innerHTML = '<div style="text-align:center;padding:18px;font-size:.75rem;color:#94a3b8;">Walang naitalang ganap para sa filter/araw na ito.</div>';
+    return;
+  }
+  const icons = { TEST_OK: '🧪', TEST_WARN: '⚠️', DOSE_EC: '⚡', DOSE_PHU: '⬆️', DOSE_PHD: '⬇️', FAN: '🌀', MIST: '💦', LOW_WATER: '🛡️', VALVE: '🚰', MANUAL: '👆', CONFIG: '⚙️', BOOT: '🔌' };
+  box.innerHTML = filtered.map((e) => {
+    const ico = icons[e.cat] || '•';
+    const sev = (e.sev === 'ok' || e.sev === 'warn' || e.sev === 'err') ? (' ' + e.sev) : '';
+    const meta = [];
+    if (e.ph !== null && e.ph !== undefined && Number(e.ph) > 0.5) meta.push(`pH ${Number(e.ph).toFixed(2)}`);
+    if (e.ec !== null && e.ec !== undefined && Number(e.ec) > 0.02) meta.push(`EC ${Number(e.ec).toFixed(2)}`);
+    if (e.t !== null && e.t !== undefined) meta.push(`${Number(e.t).toFixed(1)}°C`);
+    if (e.h !== null && e.h !== undefined) meta.push(`${Number(e.h).toFixed(0)}%`);
+    return `<div class="rec-evt${sev}">
+      <div class="rec-evt-tm tnum">${fmtManilaTimeShort(e.ts)}</div>
+      <div class="rec-evt-body">
+        <div class="rec-evt-msg">${ico} ${escHtml(e.msg || e.cat || 'Event')}</div>
+        ${meta.length ? `<div class="rec-evt-meta tnum"><span>${meta.join(' • ')}</span></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderRecRawTable() {
+  const tb = document.getElementById('recRawTbody');
+  const cnt = document.getElementById('recRawCount');
+  const logs = [...(recState.curLogs || [])].reverse();
+  if (cnt) cnt.innerText = logs.length;
+  if (!tb) return;
+  tb.innerHTML = logs.map((p) => {
+    const ph = (p.ph !== null && p.ph !== undefined && Number(p.ph) > 0.5) ? Number(p.ph).toFixed(2) : '--';
+    const ec = (p.ec !== null && p.ec !== undefined && Number(p.ec) > 0.02) ? `${Number(p.ec).toFixed(2)} (${Math.round(p.ec * PPM_MULT)})` : '--';
+    return `<tr class="tnum">
+      <td>${fmtManilaTimeShort(p.ts)}</td>
+      <td style="color:${p.src === 'T' ? '#4ade80' : '#94a3b8'};font-weight:800;">${p.src === 'T' ? 'TEST' : 'LOG'}</td>
+      <td style="color:#38bdf8;font-weight:800;">${ph}</td>
+      <td style="color:#4ade80;">${ec}</td>
+      <td style="color:#fbbf24;">${p.t !== null && p.t !== undefined ? Number(p.t).toFixed(1) + '°' : '--'}</td>
+      <td style="color:#c084fc;">${p.h !== null && p.h !== undefined ? Number(p.h).toFixed(0) + '%' : '--'}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" style="text-align:center;padding:12px;color:#94a3b8;">No readings yet.</td></tr>';
+}
+
+function bindRecChartPointer() {
+  if (recState.chartBound) return;
+  const cv = document.getElementById('recCanvas');
+  if (!cv) return;
+  recState.chartBound = true;
+  const pick = (clientX) => {
+    const pts = recState.chartPoints;
+    if (!pts.length) return;
+    const rect = cv.getBoundingClientRect();
+    const padL = 34, padR = 34;
+    const plotW = Math.max(10, rect.width - padL - padR);
+    const rel = Math.max(0, Math.min(1, (clientX - rect.left - padL) / plotW));
+    const idx = pts.length === 1 ? 0 : Math.round(rel * (pts.length - 1));
+    if (idx !== recState.hoverIdx) {
+      recState.hoverIdx = idx;
+      drawRecChart();
+    }
+  };
+  cv.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' || e.buttons) pick(e.clientX); });
+  cv.addEventListener('pointerdown', (e) => pick(e.clientX));
+  window.addEventListener('resize', () => { if (activeTab === 'records') drawRecChart(); });
+}
+
+function drawRecChart() {
+  const cv = document.getElementById('recCanvas');
+  if (!cv) return;
+  const rect = cv.getBoundingClientRect();
+  if (rect.width < 20 || rect.height < 20) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(rect.width * dpr);
+  cv.height = Math.round(rect.height * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = rect.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const pts = recState.chartPoints || [];
+  const tip = document.getElementById('recChartTip');
+  const isWater = recState.metric === 'water';
+  const tgt = getRecTargets();
+  const kA = isWater ? 'ph' : 't';
+  const kB = isWater ? 'ec' : 'h';
+  const colA = isWater ? '#38bdf8' : '#f59e0b';
+  const colB = isWater ? '#4ade80' : '#a855f7';
+
+  const valsA = pts.map((p) => p[kA]).filter((v) => v !== null && v !== undefined && isFinite(v));
+  const valsB = pts.map((p) => p[kB]).filter((v) => v !== null && v !== undefined && isFinite(v));
+  if (!pts.length || (!valsA.length && !valsB.length)) {
+    ctx.fillStyle = '#64748b';
+    ctx.font = '700 12px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Walang graph data para sa napiling period', W / 2, H / 2);
+    if (tip) tip.innerText = 'Pumili ng ibang petsa/buwan o i-tap ang 🔄 Sync.';
+    return;
+  }
+
+  const padL = 34, padR = 34, padT = 16, padB = 26;
+  const pW = W - padL - padR;
+  const pH = H - padT - padB;
+
+  const minA = isWater ? Math.min(4.8, tgt.phMin - 0.5, ...(valsA.length ? valsA : [5.5])) : Math.min(18, ...(valsA.length ? valsA : [22])) - 1;
+  const maxA = isWater ? Math.max(7.2, tgt.phMax + 0.5, ...(valsA.length ? valsA : [6.5])) : Math.max(34, ...(valsA.length ? valsA : [30])) + 1;
+  const minB = isWater ? Math.max(0, Math.min(0.4, tgt.ecMin - 0.4, ...(valsB.length ? valsB : [1.0]))) : 20;
+  const maxB = isWater ? Math.max(2.2, tgt.ecMax + 0.4, ...(valsB.length ? valsB : [1.6])) : 100;
+
+  const xOf = (i) => padL + (pts.length === 1 ? pW / 2 : (i / (pts.length - 1)) * pW);
+  const yOfA = (v) => padT + pH - ((v - minA) / Math.max(0.01, maxA - minA)) * pH;
+  const yOfB = (v) => padT + pH - ((v - minB) / Math.max(0.01, maxB - minB)) * pH;
+
+  const bandLo = isWater ? tgt.phMin : 18;
+  const bandHi = isWater ? tgt.phMax : 26;
+  const by1 = Math.max(padT, yOfA(bandHi));
+  const by2 = Math.min(padT + pH, yOfA(bandLo));
+  if (by2 > by1) {
+    ctx.fillStyle = isWater ? 'rgba(56,189,248,0.10)' : 'rgba(74,222,128,0.09)';
+    ctx.fillRect(padL, by1, pW, by2 - by1);
+    ctx.strokeStyle = isWater ? 'rgba(56,189,248,0.28)' : 'rgba(74,222,128,0.28)';
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, by1); ctx.lineTo(padL + pW, by1); ctx.moveTo(padL, by2); ctx.lineTo(padL + pW, by2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.font = '700 9px Inter, sans-serif';
+  for (let s = 0; s <= 4; s++) {
+    const f = s / 4;
+    const y = padT + f * pH;
+    ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pW, y); ctx.stroke();
+    const vA = maxA - f * (maxA - minA);
+    const vB = maxB - f * (maxB - minB);
+    ctx.fillStyle = colA; ctx.textAlign = 'right';
+    ctx.fillText(isWater ? vA.toFixed(1) : Math.round(vA) + '°', padL - 4, y + 3);
+    ctx.fillStyle = colB; ctx.textAlign = 'left';
+    ctx.fillText(isWater ? vB.toFixed(1) : Math.round(vB) + '%', padL + pW + 4, y + 3);
+  }
+
+  const drawSeries = (key, yFn, color) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    let penDown = false;
+    pts.forEach((p, i) => {
+      const v = p[key];
+      if (v === null || v === undefined || !isFinite(v)) { penDown = false; return; }
+      const x = xOf(i), y = yFn(v);
+      if (!penDown) { ctx.moveTo(x, y); penDown = true; } else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    if (pts.length <= 35) {
+      ctx.fillStyle = color;
+      pts.forEach((p, i) => {
+        const v = p[key];
+        if (v === null || v === undefined || !isFinite(v)) return;
+        ctx.beginPath(); ctx.arc(xOf(i), yFn(v), 2.5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+  };
+  drawSeries(kA, yOfA, colA);
+  drawSeries(kB, yOfB, colB);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '700 9px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  const step = Math.max(1, Math.ceil((pts.length - 1) / 5));
+  let lastLblX = -999;
+  for (let i = 0; i < pts.length; i += step) {
+    const lx = xOf(i);
+    if (lx - lastLblX >= 48) { ctx.fillText(pts[i].xLbl, lx, H - 8); lastLblX = lx; }
+  }
+  if (pts.length > 1) {
+    const endX = xOf(pts.length - 1);
+    if (endX - lastLblX >= 52) ctx.fillText(pts[pts.length - 1].xLbl, endX, H - 8);
+  }
+
+  const hi = (recState.hoverIdx >= 0 && recState.hoverIdx < pts.length) ? recState.hoverIdx : (pts.length - 1);
+  const hp = pts[hi];
+  if (hp) {
+    if (recState.hoverIdx >= 0) {
+      const hx = xOf(hi);
+      ctx.strokeStyle = 'rgba(226,232,240,0.45)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + pH); ctx.stroke();
+      if (hp[kA] !== null) { ctx.fillStyle = colA; ctx.beginPath(); ctx.arc(hx, yOfA(hp[kA]), 4.5, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); }
+      if (hp[kB] !== null) { ctx.fillStyle = colB; ctx.beginPath(); ctx.arc(hx, yOfB(hp[kB]), 4.5, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); }
+    }
+    if (tip) {
+      const phS = hp.ph !== null ? `pH ${hp.ph.toFixed(2)}` : 'pH --';
+      const ecS = hp.ec !== null ? `EC ${hp.ec.toFixed(2)} (${Math.round(hp.ec * PPM_MULT)})` : 'EC --';
+      const tS  = hp.t !== null ? `${hp.t.toFixed(1)}°C` : '--°C';
+      const hS  = hp.h !== null ? `${hp.h.toFixed(0)}%` : '--%';
+      tip.innerText = `${recState.hoverIdx >= 0 ? '📍 ' : 'Latest: '}${hp.tipTitle} — ${isWater ? (phS + ' • ' + ecS) : (tS + ' • ' + hS)} • ${hp.extra}`;
+    }
+  }
+}
+
+function exportRecordsCsv() {
+  if (!recState.lastExportRows || !recState.lastExportRows.length) {
+    setSilentStatus('⚠️ Walang records na mae-export para sa napiling period.', 'warn');
+    return;
+  }
+  const esc = (v) => {
+    const s = String(v ?? '');
+    return /[",\n]/.test(s) ? ('"' + s.replace(/"/g, '""') + '"') : s;
+  };
+  const lines = [recState.lastExportHeaders.map(esc).join(',')];
+  recState.lastExportRows.forEach((r) => lines.push(r.map(esc).join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = recState.lastExportName || 'SmartHydro_Records.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+  setSilentStatus(`📥 Downloaded ${recState.lastExportName} (${recState.lastExportRows.length} rows)`, 'ok');
+}
+
 /* ===================== BOOTSTRAP ===================== */
 hydrateBrandAndIconImages();
 ensureStandaloneManifestFallback();
@@ -2597,7 +3863,7 @@ fillLoginInputs();
 // Handle PWA shortcut hashes (#dash, #timers, #crop, #net)
 (function applyInitialHash() {
   const h = (location.hash || '').replace('#', '');
-  if (['dash', 'timers', 'crop', 'net'].includes(h)) switchTab(h);
+  if (['dash', 'records', 'timers', 'crop', 'net'].includes(h)) switchTab(h);
 })();
 
 // One-Time Cloud Setup ONLY on very first launch; after that ALWAYS show Admin Login on every app open!
