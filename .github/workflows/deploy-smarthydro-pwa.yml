@@ -1,4 +1,4 @@
-name: Deploy SmartHydro Pro v11.2 S3 Instant Android PWA
+name: Deploy SmartHydro Pro v11.3 S3 Instant Android PWA
 
 on:
   push:
@@ -115,6 +115,12 @@ jobs:
                 "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
               },
               {
+                "name": "Cloud Records",
+                "short_name": "Records",
+                "url": "./#records",
+                "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+              },
+              {
                 "name": "Trends & AI",
                 "short_name": "Trends",
                 "url": "./#timers",
@@ -143,8 +149,8 @@ jobs:
           fi
 
           cat <<EOF > _site/sw.js
-          /* SmartHydro Pro v11.2 S3 — Offline App Shell + Strict Notification Blocker Service Worker */
-          const CACHE_NAME = 'smarthydro-s3-pwa-v11.2.2';
+          /* SmartHydro Pro v11.3 S3 — Offline App Shell + Strict Notification Blocker Service Worker */
+          const CACHE_NAME = 'smarthydro-s3-pwa-v11.3.0';
           const APP_SHELL = [
             './',
             './index.html',
